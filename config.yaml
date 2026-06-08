@@ -1,0 +1,69 @@
+# Agent集群通讯系统 v2 配置文件
+# 复制此文件为 config.yaml 并根据需要修改
+
+# 消息队列配置
+queue:
+  # 数据库文件路径
+  db_path: "agent_messages.db"
+  
+  # 轮询间隔（秒）
+  poll_interval: 2
+  
+  # 最大重试次数
+  max_retries: 3
+  
+  # 批量处理大小
+  batch_size: 5
+  
+  # 处理超时（秒）
+  process_timeout: 600
+
+# Agent配置
+agents:
+  - name: "agent1"
+    enabled: true
+    description: "Agent 1"
+  
+  - name: "agent2"
+    enabled: true
+    description: "Agent 2"
+  
+  - name: "agent3"
+    enabled: true
+    description: "Agent 3"
+
+# 清理配置
+cleanup:
+  # 是否启用自动清理
+  enabled: true
+  
+  # 清理间隔（秒）
+  interval: 3600
+  
+  # 消息保留时间（天）
+  retention:
+    done: 1      # 已完成消息
+    failed: 7    # 失败消息
+    dead: 30     # 死信消息
+
+# 监控配置
+monitoring:
+  # 是否启用监控
+  enabled: true
+  
+  # 心跳间隔（秒）
+  heartbeat_interval: 30
+  
+  # 心跳超时（秒）
+  heartbeat_timeout: 90
+
+# 日志配置
+logging:
+  # 日志级别 (DEBUG/INFO/WARNING/ERROR)
+  level: "INFO"
+  
+  # 日志文件路径
+  file: "agent_cluster.log"
+  
+  # 是否输出到控制台
+  console: true
